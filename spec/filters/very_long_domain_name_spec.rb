@@ -10,4 +10,12 @@ describe DespamilatorFilter::VeryLongDomainName do
   it 'should ignore subdomains' do
     parsing('http://www.gretchenmist.blogspot.com').should have_score(0)
   end
+
+  it 'should ignore text with colons that only looks like a URL' do
+    parsing('note:this:something.here').should have_score(0)
+  end
+
+  it 'should still find a long domain name after such text' do
+    parsing('note:this:something.here http://cje6CgslLk0ds3Nnto7dj.com').should have_score(0.4)
+  end
 end
